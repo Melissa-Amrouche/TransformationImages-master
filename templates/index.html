@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Python Flask Image Manipulation App</title>
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="../static/jumbotron-narrow.css" rel="stylesheet">
+
+    <link href="../static/style.css" rel="stylesheet">
+
+    <!-- Enhanced Modern CSS -->
+    <link href="../static/enhanced-style.css" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <nav>
+                <ul class="nav nav-pills pull-right">
+                    <li role="presentation" class="active btn"><a href="#"><i class="fa fa-home"></i> Accueil</a>
+                    </li>
+                    <li role="presentation" class="btn"><a href="https://github.com/Melissa-Amrouche/TransformationImages"><i class="fa-brands fa-github"></i> Dépôt Git</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-logo">
+                <img src="../static/logo.svg" alt="ImagePro Logo" width="200" height="60">
+            </div>
+            <h3 class="text-muted">Application de Manipulation d'Images Professionnelle</h3>
+        </div>
+
+        <div class="jumbotron">
+            <h1>Application de Transformation d'Images</h1>
+            <p class="lead">Transformez, fusionnez et téléchargez vos images en toute simplicité</p>
+	       <form id="upload-form" action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+            <input id="file-picker" type="file" name="file" accept="image/*" class="hidden" onchange="this.form.submit()">
+            <label for="file-picker" class="btn btn-lg btn-success">
+                <i class="fa fa-cloud-upload"></i> Sélectionner une image
+            </label>
+            <p style="margin-top: 15px; font-size: 14px; color: #777;">
+                <i class="fa fa-info-circle"></i> Formats acceptés : JPG, PNG, BMP | Taille max recommandée : 5 Mo
+            </p>
+		 </form>
+        </div>
+
+        <div class="row marketing">
+            <div class="col-lg-12" style="text-align: center; margin-bottom: 30px;">
+                <h3 style="color: #5cb85c;">✨ Fonctionnalités disponibles</h3>
+                <p class="lead">Transformez vos images avec des outils puissants et intuitifs</p>
+            </div>
+        </div>
+
+        <div class="row marketing">
+            <div class="col-lg-4">
+                <h4><span style="color: #5cb85c;">⚙️</span> Transformations géométriques</h4>
+
+                <h5>Retourner</h5>
+                <p>Retournez votre image horizontalement ou verticalement en un clic.</p>
+
+                <h5>Rogner</h5>
+                <p>Sélectionnez précisément vos coordonnées de début et de fin pour rogner votre image.</p>
+
+                <h5>Pivoter</h5>
+                <p>Faites pivoter votre image de 0° à 360° avec un slider interactif et une prévisualisation en temps réel.</p>
+            </div>
+
+            <div class="col-lg-4">
+                <h4><span style="color: #5bc0de;">🎨</span> Filtres et conversions</h4>
+
+                <h5>Niveaux de Gris</h5>
+                <p>Convertissez votre image en 256 nuances de gris avec la formule standard de luminosité.</p>
+
+                <h5>Noir & Blanc</h5>
+                <p>Appliquez un seuil binaire pour obtenir une image en noir et blanc pur (2 couleurs uniquement).</p>
+
+                <h5>Couleur Originale</h5>
+                <p>Revenez aux couleurs d'origine tout en conservant toutes les transformations géométriques appliquées.</p>
+            </div>
+
+            <div class="col-lg-4">
+                <h4><span style="color: #f0ad4e;">🖼️</span> Fusion d'images</h4>
+
+                <h5>Superposition avancée</h5>
+                <p>Importez une seconde image et superposez-la sur l'image principale avec un contrôle total.</p>
+
+                <h5>Contrôles disponibles</h5>
+                <p>• Position X/Y (0-100%)<br>
+                   • Échelle (10-200%)<br>
+                   • Opacité (0-100%)<br>
+                   • Prévisualisation en temps réel</p>
+
+                <h5>Cas d'usage</h5>
+                <p>Ajoutez un watermark, créez des collages, ou appliquez des effets de superposition artistiques.</p>
+            </div>
+        </div>
+
+        <div class="row marketing" style="margin-top: 20px;">
+            <div class="col-lg-12" style="text-align: center; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);">
+                <h3 style="color: white; margin-top: 0;"><i class="fa fa-sparkles"></i> NOUVEAU : Suppression de fond automatique</h3>
+                <p class="lead" style="color: white; margin-bottom: 20px;">
+                    Utilisez l'intelligence artificielle pour retirer automatiquement le fond de vos images en un seul clic !
+                </p>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h5 style="color: white;">✨ Caractéristiques :</h5>
+                    <p style="color: white;">
+                        <i class="fa fa-check-circle"></i> Détection automatique par IA<br>
+                        <i class="fa fa-check-circle"></i> Transparence PNG préservée<br>
+                        <i class="fa fa-check-circle"></i> Idéal pour les portraits, produits, logos<br>
+                        <i class="fa fa-check-circle"></i> Aucune configuration requise
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row marketing" style="margin-top: 30px; padding: 20px; background: #f5f5f5; border-radius: 5px;">
+            <div class="col-lg-12" style="text-align: center;">
+                <h4 style="color: #337ab7;">🚀 Fonctionnalités avancées</h4>
+                <p>
+                    <strong>Chaînage des transformations :</strong> Appliquez plusieurs transformations successives (rotation + rognage + filtre + fusion).<br>
+                    <strong>Prévisualisation en temps réel :</strong> Visualisez instantanément toutes vos modifications avant de les appliquer.<br>
+                    <strong>Téléchargement optimisé :</strong> L'image finale capture toutes les transformations avec la meilleure qualité possible.<br>
+                    <strong>Formats supportés :</strong> JPG, PNG, BMP avec gestion automatique de la transparence.
+                </p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p class="text-center">🎨 Transformation d'Images - Powered by Flask & Pillow</p>
+        </footer>
+
+    </div>
+</body>
+
+</html>

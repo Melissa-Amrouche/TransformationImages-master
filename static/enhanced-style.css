@@ -1,0 +1,718 @@
+/* ========================================
+   ENHANCED STYLES - MODERN DESIGN
+   ======================================== */
+
+/* ========================================
+   GLOBAL STYLES & ANIMATIONS
+   ======================================== */
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --success-gradient: linear-gradient(135deg, #5cb85c 0%, #4cae4c 100%);
+    --info-gradient: linear-gradient(135deg, #5bc0de 0%, #46b8da 100%);
+    --warning-gradient: linear-gradient(135deg, #f0ad4e 0%, #ec971f 100%);
+    --danger-gradient: linear-gradient(135deg, #d9534f 0%, #c9302c 100%);
+    --magic-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --shadow-strong: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes rotate3d {
+    0% {
+        transform: perspective(1000px) rotateY(0deg);
+    }
+    100% {
+        transform: perspective(1000px) rotateY(360deg);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.5),
+                    0 0 10px rgba(102, 126, 234, 0.3),
+                    0 0 15px rgba(102, 126, 234, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.8),
+                    0 0 20px rgba(102, 126, 234, 0.5),
+                    0 0 30px rgba(102, 126, 234, 0.3);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   BODY & CONTAINER
+   ======================================== */
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* ========================================
+   HEADER WITH LOGO
+   ======================================== */
+
+.header {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-soft);
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(to right, #667eea, #764ba2) 1;
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.header-logo img {
+    animation: float 3s ease-in-out infinite;
+}
+
+.header h3 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    margin: 0;
+}
+
+.header .nav-pills > li > a {
+    transition: all 0.3s ease;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.header .nav-pills > li > a:hover {
+    background: var(--primary-gradient);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.header .nav-pills > li.active > a {
+    background: var(--primary-gradient);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ========================================
+   JUMBOTRON - IMAGE PREVIEW
+   ======================================== */
+
+.jumbotron {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: var(--shadow-medium);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.jumbotron::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 3s infinite;
+}
+
+/* ========================================
+   IMAGE PREVIEW CONTAINERS
+   ======================================== */
+
+.image-preview-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.original-image-box,
+.preview-image-box {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    min-height: 550px;
+    padding: 25px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 3px solid transparent;
+    border-radius: 15px;
+    box-shadow: var(--shadow-medium);
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.original-image-box {
+    animation: slideInLeft 0.8s ease-out 0.3s both;
+}
+
+.preview-image-box {
+    animation: slideInRight 0.8s ease-out 0.3s both;
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+}
+
+.original-image-box:hover,
+.preview-image-box:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-strong);
+}
+
+.preview-image-box::before {
+    content: '✨';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.original-image-box h4,
+.preview-image-box h4 {
+    margin: 0 0 20px 0;
+    color: #333;
+    font-weight: 700;
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.original-image-box h4::after,
+.preview-image-box h4::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.original-image-box h4:hover::after,
+.preview-image-box h4:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.original-image-box img,
+.preview-image-box img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 400px;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    transition: all 0.4s ease;
+    object-fit: contain;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.original-image-box img:hover,
+.preview-image-box img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+#loading-spinner {
+    text-align: center;
+    margin-top: 20px;
+    color: #667eea;
+    font-weight: 700;
+    font-size: 18px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+#loading-spinner i {
+    margin-right: 10px;
+    font-size: 24px;
+}
+
+/* ========================================
+   MARKETING SECTION - CONTROLS
+   ======================================== */
+
+.marketing {
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.marketing .col-lg-6 {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.marketing .col-lg-6:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-3px);
+}
+
+.marketing h4 {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid;
+    border-image: var(--primary-gradient) 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.marketing h4::before {
+    content: '🎨';
+    font-size: 24px;
+    animation: float 2s ease-in-out infinite;
+}
+
+/* ========================================
+   BUTTON STYLES WITH ANIMATIONS
+   ======================================== */
+
+.btn {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 12px 25px;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background: var(--success-gradient);
+    color: white;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #4cae4c 0%, #449d44 100%);
+}
+
+.btn-info {
+    background: var(--info-gradient);
+    color: white;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #46b8da 0%, #31b0d5 100%);
+}
+
+.btn-warning {
+    background: var(--warning-gradient);
+    color: white;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #ec971f 0%, #d58512 100%);
+}
+
+.btn-primary {
+    background: var(--magic-gradient);
+    color: white;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+}
+
+.btn-danger {
+    background: var(--danger-gradient);
+    color: white;
+}
+
+.btn i {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.btn:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Special button for Remove BG */
+#btnRemoveBg {
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-size: 16px;
+    padding: 15px 30px;
+}
+
+#btnRemoveBg::after {
+    content: '✨';
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 20px;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   FORM CONTROLS
+   ======================================== */
+
+form {
+    margin-bottom: 30px;
+}
+
+input[type="number"],
+input[type="text"]:not(.hidden),
+input[type="range"] {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 10px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+input[type="number"]:focus,
+input[type="text"]:not(.hidden):focus {
+    border-color: #667eea;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+    outline: none;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    border-radius: 5px;
+    outline: none;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+}
+
+input[type="range"]:hover {
+    opacity: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: white;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    border: 3px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: white;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    border: 3px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+}
+
+/* ========================================
+   OVERLAY CONTROLS
+   ======================================== */
+
+#overlay-controls {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 2px solid #dee2e6;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+#overlay-controls h5 {
+    color: #667eea;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#overlay-controls h5::before {
+    content: '🎯';
+    font-size: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* ========================================
+   DOWNLOAD & RESET BUTTONS
+   ======================================== */
+
+#download-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    font-size: 18px;
+    padding: 18px 45px;
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+#download-btn:hover {
+    background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+    box-shadow: 0 12px 30px rgba(40, 167, 69, 0.4);
+    animation: none;
+}
+
+#reset-all-btn {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    font-size: 18px;
+    padding: 18px 45px;
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+}
+
+#reset-all-btn:hover {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    box-shadow: 0 12px 30px rgba(255, 193, 7, 0.4);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 40px;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    border-top: 3px solid transparent;
+    border-image: var(--primary-gradient) 1;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.footer p {
+    margin: 0;
+    color: #666;
+    font-weight: 500;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .image-preview-container {
+        flex-direction: column;
+    }
+
+    .original-image-box,
+    .preview-image-box {
+        max-width: 100%;
+        min-width: 100%;
+    }
+
+    .marketing .col-lg-6 {
+        margin-bottom: 20px;
+    }
+
+    .btn-lg {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+
+    #download-btn,
+    #reset-all-btn {
+        font-size: 16px;
+        padding: 15px 30px;
+        margin-bottom: 10px;
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.text-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========================================
+   SPECIAL EFFECTS
+   ======================================== */
+
+.feature-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-right: 10px;
+    box-shadow: var(--shadow-soft);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Checkerboard pattern for transparent backgrounds */
+.transparent-bg {
+    background-image:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
